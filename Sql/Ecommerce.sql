@@ -1,0 +1,387 @@
+-- create database ecommerce_project;
+-- use ecommerce_project;
+-- show databases;
+-- show tables;
+                                  -- verify row counts--
+-- select count(*) from sales_fixed;
+-- select count(*) from customers_fixed;
+-- select count(*) from products_fixed;
+								-- verify the tables--
+-- select * from customers_fixed;
+-- select * from products_fixed;
+-- select * from sales_fixed;
+								-- verify data types of columns--
+-- describe sales_fixed;
+-- describe customers_fixed;
+-- describe products_fixed;
+
+
+								-- modifying column data types--
+                                
+                                
+-- set sql_safe_updates=0;
+-- update customers_fixed set Date_of_Birth = str_to_date(Date_of_Birth, '%m/%d/%Y');
+-- update customers_fixed
+-- set Registration_Date = str_to_date(Registration_Date, '%m/%d/%Y');
+-- alter table customers_fixed
+-- modify column Date_of_Birth date,
+-- modify column Registration_Date date,
+-- modify column Phone_Number varchar(20);
+-- update sales_fixed set order_time = str_to_date(order_time, '%h:%i:%s %p');
+-- alter table sales_fixed
+-- modify order_date date,
+-- modify order_time time,
+-- modify delivery_date date;
+-- set sql_safe_updates=1;
+
+									-- to make customer_id,product_id,order_id primarykey and foreignkeys--
+                                    
+-- select Customer_ID from customers_fixed group by Customer_ID having count(*)>1;
+-- select Product_ID from products_fixed group by Product_ID having count(*)>1;
+-- select Order_ID from Sales_fixed group by Order_ID having count(*)>1;
+-- select Customer_ID from customers_fixed where Customer_ID is null;
+-- select Product_ID from products_fixed where Product_ID is null;
+-- select Order_ID from sales_fixed where Order_ID is null;
+-- alter table customers_fixed modify Customer_ID varchar(20) not null;
+-- alter table products_fixed modify Product_ID varchar(20) not null;
+-- alter table sales_fixed modify Order_ID varchar(30) not null;
+-- alter table sales_fixed modify Customer_ID varchar(20) not null;
+-- alter table sales_fixed modify Product_ID varchar(20) not null;
+								-- making customer_id,product_id,order_id as primary keys--
+-- alter table customers_fixed add primary key (Customer_ID);
+-- alter table products_fixed add primary key (product_ID);
+-- alter table sales_fixed add primary key (Order_ID);
+								-- making cutomer_id as a foreign key b/w customer_fixed and sales_fixed tables--
+-- alter table sales_fixed add constraint fk_sales_customer
+-- foreign key (Customer_ID) references customers_fixed(Customer_ID);
+-- alter table sales_fixed modify Product_ID varchar(20) not null;
+-- alter table sales_fixed add constraint fk_sales_product
+-- foreign key (Product_ID) references products_fixed(Product_ID);
+								-- checking unmactched relationships --
+-- select s.Customer_ID from sales_fixed s
+-- left join customers_fixed c on s.Customer_ID = c.Customer_ID
+-- where c.Customer_ID is null;
+-- select s.Product_ID from sales_fixed s
+-- left join products_fixed p on p.Product_ID=s.Product_ID
+-- where p.Product_ID is null;
+
+											-- data validation--
+                                            
+                                            
+											-- counting null values--
+-- select
+-- sum(case when Customer_Id is null then 1 else 0 end) as customer_id,
+-- sum(case when Customer_Name is null then 1 else 0 end) as Customer_Name,
+-- sum(case when Gender is null then 1 else 0 end) as Gender,
+-- sum(case when Age is null then 1 else 0 end) as Age,
+-- sum(case when Age_Group is null then 1 else 0 end) as Age_Group,
+-- sum(case when Date_of_Birth is null then 1 else 0 end) as Date_of_Birth,
+-- sum(case when Email is null then 1 else 0 end) as Email,
+-- sum(case when Phone_Number is null then 1 else 0 end) as Phone_Number,
+-- sum(case when City is null then 1 else 0 end) as City,
+-- sum(case when State is null then 1 else 0 end) as State,
+-- sum(case when Pincode is null then 1 else 0 end) as Pincode,
+-- sum(case when Registration_Date is null then 1 else 0 end) as Registration_Date,
+-- sum(case when Customer_Tier is null then 1 else 0 end) as Customer_Tier,
+-- sum(case when Total_Orders is null then 1 else 0 end) as Total_Orders,
+-- sum(case when Total_Spent is null then 1 else 0 end) as Total_Spent
+-- from customers_fixed;
+-- select
+-- sum(case when Product_ID is null then 1 else 0 end) as Product_ID,
+-- sum(case when Product_Name is null then 1 else 0 end) as Product_Name,
+-- sum(case when Category is null then 1 else 0 end) as Category,
+-- sum(case when Brand is null then 1 else 0 end) as Brand,
+-- sum(case when Original_Price is null then 1 else 0 end) as Original_Price,
+-- sum(case when Discount_Percentage is null then 1 else 0 end) as Discount_Percentage,
+-- sum(case when Discount_Amount is null then 1 else 0 end) as Discount_Amount,
+-- sum(case when Selling_Price is null then 1 else 0 end) as Selling_Price,
+-- sum(case when Stock_Quantity is null then 1 else 0 end) as Stock_Quantity,
+-- sum(case when Weight_kg is null then 1 else 0 end) as Weight_kg,
+-- sum(case when Avg_Rating is null then 1 else 0 end) as Avg_Rating,
+-- sum(case when Total_Reviews is null then 1 else 0 end) as Total_Reviews
+-- from products_fixed;
+-- select
+-- sum(case when Order_ID is null then 1 else 0 end) as Order_ID,
+-- sum(case when Customer_ID is null then 1 else 0 end) as Customer_ID,
+-- sum(case when Product_ID is null then 1 else 0 end) as Product_ID,
+-- sum(case when order_date is null then 1 else 0 end) as order_date,
+-- sum(case when order_time is null then 1 else 0 end) as order_time,
+-- sum(case when delivery_date is null then 1 else 0 end) as delivery_date,
+-- sum(case when Quantity is null then 1 else 0 end) as Quantity,
+-- sum(case when Unit_Price is null then 1 else 0 end) as Unit_Price,
+-- sum(case when Order_Value is null then 1 else 0 end) as Order_Value,
+-- sum(case when Shipping_Cost is null then 1 else 0 end) as Shipping_Cost,
+-- sum(case when Coupon_Code is null then 1 else 0 end) as Coupon_Code,
+-- sum(case when Coupon_Discount is null then 1 else 0 end) as Coupon_Discount,
+-- sum(case when Total_Amount is null then 1 else 0 end) as Total_Amount,
+-- sum(case when Payment_Mode is null then 1 else 0 end) as Payment_Mode,
+-- sum(case when Order_Status is null then 1 else 0 end) as Order_Status,
+-- sum(case when Rating is null then 1 else 0 end) as Rating,
+-- sum(case when Review_Text is null then 1 else 0 end) as Review_Text,
+-- sum(case when City is null then 1 else 0 end) as City,
+-- sum(case when State is null then 1 else 0 end) as State,
+-- sum(case when Customer_Age is null then 1 else 0 end) as Customer_Age,
+-- sum(case when Customer_Age_Group is null then 1 else 0 end) as Customer_Age_Group
+-- from sales_fixed;
+
+
+													-- overall business performance--
+                                                    
+						-- total number of orders, number of delivered orders,total amount from delivered orders,average amount from  orders which are delivered --
+-- select count(*) as total_number_of_orders,
+-- sum(case when Order_Status="Delivered" then 1 else 0 end) as total_delvered_orders,
+-- sum(case when Order_Status="Delivered" then Total_Amount else 0 end) as total_amount_from_delivered_orders,
+-- avg(case when Order_Status="Delivered" then Total_Amount end) as average_amount_from_delivered_orders
+-- from sales_fixed;
+														-- delivered order rate--
+-- select count(*) as total_number_of_orders,
+-- sum(case when Order_Status="Delivered" then 1 else 0 end) as total_delvered_orders,
+-- sum(case when Order_Status="Delivered" then Total_Amount else 0 end) as total_amount_from_delivered_orders,
+-- avg(case when Order_Status="Delivered" then Total_Amount end) as average_amount_from_delivered_orders,
+-- round(((sum(case when Order_Status="Delivered" then 1 else 0 end)/count(*))*100.0),2) as delivered_rate
+-- from sales_fixed;
+														-- order status count --
+-- select order_status,count(*) from sales_fixed group by Order_Status order by count(*) desc;
+														-- percentage contribution of order status--
+-- select order_status, count(*) as number_of_orders,
+-- round(count(*)*100.0/(select count(*) from sales_fixed),2) as percentage
+-- from sales_fixed group by order_status order by number_of_orders desc;
+														
+													-- sales and revenue analysis --
+                                                    
+                                                    -- monthly revenue--
+-- select monthname(order_date) as Month, sum(Total_Amount) as Sum_of_monthly_orders
+-- from sales_fixed where Order_Status="Delivered" group by Month
+-- order by Sum_of_monthly_orders desc;
+												-- monthl,yearly revenue order by amount--
+-- select monthname(order_date) as Month, year(order_date) as Year, sum(Total_Amount) as Sum_of_monthly_orders
+-- from sales_fixed where Order_Status="Delivered" group by Month,Year
+-- order by Sum_of_monthly_orders desc;
+												-- monthly,yearly revenue order by month,year--
+-- select monthname(order_date) as Month, year(order_date) as Year, sum(Total_Amount) as Sum_of_monthly_orders
+-- from sales_fixed where Order_Status="Delivered"
+-- group by year(order_date),monthname(order_date)
+-- order by Year, min(order_date);
+												-- year wise highest total amount--
+-- select year(order_date) as Year, sum(Total_Amount) as Sum_of_monthly_orders
+-- from sales_fixed where Order_Status="Delivered" group by year(order_date)
+-- order by Sum_of_monthly_orders desc;
+											--  day wise highest total amount --
+-- select dayname(order_date) as Day, sum(Total_Amount) as Sum_of_day_orders
+-- from sales_fixed where Order_Status="Delivered" group by Day
+-- order by Sum_of_day_orders desc;
+										-- date wise highest total amounts--
+-- select order_date as Date, sum(Total_Amount) as Sum_of_daily_orders
+-- from sales_fixed where Order_Status="Delivered" group by Date
+-- order by Sum_of_daily_orders desc;
+									-- momnth over month revenue growth in percentage --
+-- select Month, Year, Sum_of_monthly_orders as monthly_revenue,
+--     lag(Sum_of_monthly_orders) over (order by year,Month_number) Previous_month_revenue
+-- from (
+--     select monthname(order_date) as Month, year(order_date) as Year, month(order_date) as Month_number,
+--            sum(Total_Amount) as Sum_of_monthly_orders
+--     from sales_fixed where Order_Status="Delivered"
+--     group by year(order_date),month(order_date),monthname(order_date)
+-- ) as monthly_sales;
+-- select Year, Month_number, Month, Monthly_revenue, Previous_month_revenue,
+--     round((Monthly_revenue-Previous_month_revenue)*100.0/nullif(Previous_month_revenue,0),2) as Growth_Percentage
+-- from (
+--     select Month, Year, Month_number, Sum_of_monthly_orders as Monthly_revenue,
+--         lag(Sum_of_monthly_orders) over (order by year,Month_number) Previous_month_revenue
+--     from (
+--         select monthname(order_date) as Month, year(order_date) as Year, month(order_date) as Month_number,
+--                sum(Total_Amount) as Sum_of_monthly_orders
+--         from sales_fixed where Order_Status="Delivered"
+--         group by year(order_date),month(order_date),monthname(order_date)
+--     ) as monthly_sales
+-- ) as previous_sales
+-- order by Year,Month_number;
+
+
+									   -- product performance analysis --
+                                    
+									-- 10 most revenue generating products --
+-- select p.Product_Name as product_name, sum(s.Total_Amount) as Total_amount
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by product_name,p.Product_ID order by Total_amount desc limit 10;
+									-- 10 most revenue genrating category --
+-- select p.Category as Category, sum(s.Total_Amount) as Total_amount
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by Category order by Total_amount desc limit 10;
+									-- 10 most revenue generating brands--
+-- select p.Brand as Brand, sum(s.Total_Amount) as Total_amount
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by Brand order by Total_amount desc limit 10;
+									-- 10 most sold products --
+-- select p.Product_Name as product_name, sum(s.Quantity) as Total_Quantity
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by product_name,p.Product_ID order by Total_Quantity desc limit 10;
+									-- 10 most sold category --
+-- select p.Category as Category, sum(s.Quantity) as Total_Quantity
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by Category order by Total_Quantity desc limit 10;
+									-- 10 most sold brand --
+-- select p.Brand as Brand, sum(s.Quantity) as Total_Quantity
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by Brand order by Total_Quantity desc limit 10;
+									-- 10 most avg rating products --
+-- select p.Product_Name as product_name, avg(nullif(s.Rating,0)) as avg_rating
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by product_name,p.Product_ID  order by avg_rating desc limit 10;
+									-- 10 most avg rating category--
+-- select p.Category as Category, avg(nullif(s.Rating,0)) as avg_rating
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by Category order by avg_rating desc limit 10;
+								-- 10 most avg rating brands --
+-- select p.Brand as Brand, avg(nullif(s.Rating,0)) as avg_rating
+-- from sales_fixed s left join products_fixed p on s.Product_ID=p.Product_ID
+-- where s.Order_Status="Delivered"
+-- group by Brand order by avg_rating desc limit 10;
+
+
+										-- customer analysis--
+                                        
+										-- top 10 customers who spends more money--
+-- select c.Customer_ID as customer_id, c.Customer_Name as customer_name, c.Phone_Number as customer_Phone_Number, c.Email as customer_email_id, sum(s.Total_Amount) as total_amount
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by customer_id,customer_name order by total_amount desc limit 10;
+										-- top 10 customers with most number of orders --
+-- select c.Customer_ID as customer_id, c.Customer_Name as customer_name, c.Phone_Number as customer_Phone_Number, c.Email as customer_email_id, count(*) as total_number_of_orders
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by customer_id,customer_name order by total_number_of_orders desc limit 10;
+										-- top customer tiers who spens more money--
+-- select c.Customer_Tier as customer_tier, sum(s.Total_Amount) as total_amount
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by customer_tier order by total_amount desc;
+									-- top customer tiers with most number of orders --
+-- select c.Customer_Tier as customer_tier,count(*) as total_order_by_customer_tier
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by customer_tier order by total_order_by_customer_tier desc;
+								    -- revenue contribution by customer tier --
+-- with sales_table as (
+--     select sum(Total_Amount) as total_amount from sales_fixed where Order_Status="Delivered"
+-- )
+-- select c.Customer_Tier as customer_tier, sum(s.Total_Amount) as total_amount_tier_wise, count(*) as total_order_by_customer_tier,
+--     sum(s.Total_Amount)*100/(select total_amount from sales_table) as contribution_by_revenue
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by customer_tier
+-- order by contribution_by_revenue desc;
+										-- 10 most cities and states which generate more orders --
+-- select c.City as city, c.State as state, count(*) as total_number_of_orders
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by state,city order by total_number_of_orders desc limit 10;
+										-- 10 most cities and states which generate more revenue --
+-- select c.City as city, c.State as state, sum(s.Total_Amount) as total_amount
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by state,city order by total_amount desc limit 10;
+								-- customer tiers with highest amonunt spending followed by total number of orders --
+-- select c.Customer_Tier as customer_tier, sum(s.Total_Amount) as total_amount_tier_wise, count(*) as total_order_by_customer_tier
+-- from customers_fixed c join sales_fixed s on c.Customer_ID=s.Customer_ID
+-- where s.Order_Status="Delivered"
+-- group by customer_tier order by total_amount_tier_wise desc,total_order_by_customer_tier desc;
+								  -- repeat vs one-time customers with most delivered orders--
+-- with customer_delivered_orders as (
+--     select customer_id, count(*) as total_delivered_orders
+--     from sales_fixed where Order_Status="Delivered"
+--     group by customer_id
+-- ),
+-- customer_type_delivered_orders as (
+--     select case when total_delivered_orders=1 then "one_time_customers"
+--                 else "repeated_customers" end as customer_type,
+--            count(*) as number_of_customers
+--     from customer_delivered_orders
+--     group by customer_type
+-- )
+-- select customer_type, number_of_customers,
+--        number_of_customers*100.0/sum(number_of_customers) over() as percentage_of_customers
+-- from customer_type_delivered_orders
+-- order by number_of_customers desc; 
+											
+                                            -- order and deliver analysis --
+                                            
+                                            -- monthly orders distribution--
+-- select year(order_date) as year,monthname(order_date) as Month_name,Order_Status,count(*) as number_of_orders from sales_fixed
+-- group by year(order_date),monthname(order_date),Order_Status
+-- order by year(order_date),min(order_date);
+											-- avg delivery time --
+-- select round(avg(datediff(delivery_date,order_date)),2) as avg_time_for_delivering from sales_fixed 
+-- where Order_Status="Delivered";
+											-- top 10 products with highest avg delivered time --
+-- select p.Product_Name as product_name,avg(datediff(s.delivery_date,s.order_date)) as avg_time_for_delivering
+-- from sales_fixed s
+-- inner join products_fixed p
+-- on p.Product_ID=s.Product_ID
+-- where s.Order_Status="delivered"
+-- group by p.Product_ID,product_name
+-- order by avg_time_for_delivering desc limit 10;
+											-- top 10 catogories with highest avg delivered time --
+-- select p.Category as category,avg(datediff(s.delivery_date,s.order_date)) as avg_time_for_delivering
+-- from sales_fixed s
+-- inner join products_fixed p
+-- on p.Product_ID=s.Product_ID
+-- where s.Order_Status="delivered"
+-- group by category
+-- order by avg_time_for_delivering desc;
+										    -- top 10 brands with highest avg delivered time --
+-- select p.Brand as Brand,avg(datediff(s.delivery_date,s.order_date)) as avg_time_for_delivering
+-- from sales_fixed s
+-- inner join products_fixed p
+-- on p.Product_ID=s.Product_ID
+-- where s.Order_Status="delivered"
+-- group by Brand
+-- order by avg_time_for_delivering desc limit 10;
+
+
+											-- payment and discount analysis --
+												
+											-- paymodes mostly used by customers--
+-- select Payment_Mode,count(*) as total_number_of_customers,
+-- count(*)*100.00/(select count(*) from sales_fixed where Order_Status="Delivered")  as percentage_of_orders from sales_fixed
+-- where Order_Status="delivered"
+-- group by  Payment_Mode
+-- order by total_number_of_customers desc;
+										  -- total amount by pay mode and contribution of pay mode to total amount by percentage --
+-- select Payment_Mode,sum(Total_Amount) as total_amount,
+-- sum(Total_Amount)*100.00/(select sum(Total_Amount) from sales_fixed where Order_Status="Delivered")  as percentage_of_orders_revenue from sales_fixed
+-- where Order_Status="delivered"
+-- group by  Payment_Mode
+-- order by total_amount desc;
+										 -- coupon code with most orders --
+-- select case
+-- when Coupon_Code is null or Coupon_Code="" then "No Coupon"
+-- else "Used Coupon"
+-- end as Coupon_Type,
+-- count(*) as Total_orders,count(*)*100.0/(select count(*) from sales_fixed where Order_Status="delivered") as percentage_of_orders from sales_fixed
+-- where Order_Status="delivered"
+-- group by Coupon_Type
+-- order by percentage_of_orders desc;
+							-- number of delivered orders with coupoun and percentage contribution of various coupouns in delivered orders --
+-- select Coupon_Code,count(*) as total_orders,round(count(*)*100.00/(select count(*) from sales_fixed where Order_Status="Delivered"),2)as Percentage_of_orders from sales_fixed
+-- where Order_Status="Delivered" and Coupon_Code is not null and Coupon_Code<>""
+-- group by Coupon_Code
+-- order by Percentage_of_orders desc;
+							-- coupon code and its discount amount and percentage contribution in total discount by various coupon codes --
+-- select Coupon_Code,round(sum(Coupon_Discount),2) as total_discount,round(sum(Coupon_Discount)*100.00/(select sum(Coupon_Discount) from sales_fixed where Order_Status="Delivered"),2)as Percentage_of_discount_amount from sales_fixed
+-- where Order_Status="Delivered" and Coupon_Code is not null and Coupon_Code<>""
+-- group by Coupon_Code
+-- order by Percentage_of_discount_amount desc;
+
+
+
+
+
